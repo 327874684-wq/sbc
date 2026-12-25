@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123a7a">
+  <title>督办任务</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=202612242">
+</head>
+<body>
+  <!-- 登录页 -->
+  <div id="loginView" class="login-view">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark brand-mark-lg" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 4h6"/>
+            <path d="M9 4a2 2 0 0 0-2 2v1h10V6a2 2 0 0 0-2-2"/>
+            <path d="M7 7H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-1"/>
+            <path d="m9 14 2 2 4-4"/>
+          </svg>
+        </span>
+        <div>
+          <div class="login-kicker">工作任务督办</div>
+          <h1>督办任务</h1>
+        </div>
+      </div>
+      <p class="login-sub">安排清楚 · 提醒及时 · 办结留痕</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginUsername">账号</label>
+          <input id="loginUsername" name="username" autocomplete="username" maxlength="40" placeholder="请输入登录账号" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">密码</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="64" placeholder="请输入密码" required>
+        </div>
+        <div id="loginError" class="form-error" role="alert" hidden></div>
+        <button id="loginBtn" class="btn btn-primary btn-lg btn-block" type="submit">登 录</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 主应用 -->
+  <div id="appView" class="app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 4h6"/>
+              <path d="M9 4a2 2 0 0 0-2 2v1h10V6a2 2 0 0 0-2-2"/>
+              <path d="M7 7H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-1"/>
+              <path d="m9 14 2 2 4-4"/>
+            </svg>
+          </span>
+          <div>
+            <div class="topbar-title">督办任务</div>
+            <div class="topbar-sub">工作任务跟踪</div>
+          </div>
+        </div>
+        <div class="topbar-user">
+          <div class="user-chip">
+            <span class="avatar" id="userAvatar">—</span>
+            <div class="user-text">
+              <span id="userName"></span>
+              <span class="role-pill" id="userRole"></span>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button id="btnUsers" class="btn btn-ghost" type="button" hidden>人员管理</button>
+            <button id="btnPassword" class="btn btn-ghost" type="button">修改密码</button>
+            <button id="btnLogout" class="btn btn-ghost" type="button">退出</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="page-head">
+        <div class="page-title-wrap">
+          <h1 id="pageTitle">督办任务</h1>
+          <p id="pageSubtitle" class="page-subtitle"></p>
+        </div>
+        <div class="page-tools">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.2-3.2"/>
+            </svg>
+            <input id="searchInput" type="search" placeholder="搜索事项、说明或执行人员" aria-label="搜索任务" autocomplete="off">
+          </div>
+          <button id="btnNewTask" class="btn btn-primary" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            新建督办
+          </button>
+        </div>
+      </div>
+
+      <div id="demoBanner" class="demo-banner" hidden></div>
+      <nav id="tabs" class="tabs" aria-label="任务筛选"></nav>
+      <section id="taskList" class="task-list" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="drawerRoot"></div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/app.js?v=202612242"></script>
+</body>
+</html>

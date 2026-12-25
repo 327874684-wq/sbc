@@ -1,0 +1,17 @@
+# 依赖
+node_modules/
+
+# 运行时数据（含密码哈希与会话令牌，不纳入版本控制）
+data/db.json
+data/db.json.tmp
+data/*.corrupt-*
+
+# WorkBuddy 工作区元数据
+.workbuddy/
+
+# 发布标记文件
+.wbapp_*.genie
+
+# 系统文件
+.DS_Store
+Thumbs.db

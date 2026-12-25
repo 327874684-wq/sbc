@@ -1,0 +1,14 @@
+{
+  "name": "duban-tasks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "简洁实用的督办任务小应用：截止前 3 天自动提醒，批注语气随提醒次数逐步加重。",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
